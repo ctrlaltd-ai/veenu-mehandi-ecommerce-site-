@@ -199,6 +199,9 @@ function cleanCatalog_(c) {
   ["shippingPerKg", "minShipping", "freeShippingAbove", "dispatchHours", "returnWindowHours"].forEach(function (k) { s[k] = Math.max(0, num_(s[k], 0)); });
   if (!s.shippingPerKg && s.shippingPerKg !== 0) s.shippingPerKg = 70;
   c.texts = c.texts || {};
+  var th = c.theme = c.theme || {}, hex = /^#[0-9a-fA-F]{6}$/, pth = /^assets\/img\/site\/[a-z0-9-]+\.(png|jpg|webp)$/;
+  ["rose", "olive", "cream"].forEach(function (k) { if (th[k] && !hex.test(th[k])) delete th[k]; });
+  ["logo", "logoLight"].forEach(function (k) { if (th[k] && !pth.test(th[k])) delete th[k]; });
   c.updated = new Date().toISOString();
   c.version = 1;
   return c;
@@ -215,9 +218,10 @@ function adminPublish_(catalog) {
 function adminUpload_(name, data) {
   name = String(name || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 60);
   if (!name) throw new Error("Bad file name");
+  var m = /^data:image\/(png|webp)/.exec(String(data || ""));
   data = String(data || "").replace(/^data:image\/\w+;base64,/, "");
   if (!data || data.length > 6000000) throw new Error("Image is empty or too large");
-  var path = "assets/img/products/" + name + ".jpg";
+  var path = name.indexOf("site-") === 0 ? "assets/img/site/" + name + "." + (m ? m[1] : "jpg") : "assets/img/products/" + name + ".jpg";
   putFile_(path, data, "Admin panel: add photo " + name);
   return { ok: true, path: path };
 }

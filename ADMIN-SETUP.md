@@ -30,3 +30,6 @@ Open `/admin.html`, enter the password. Done.
 - Moving to the client's own GitHub account later: transfer the repo, make a new token, update `GH_REPO` and `GH_TOKEN`.
 - If the token expires, publishing shows an error; just make a new token and update `GH_TOKEN`.
 - Hide a product instead of deleting it if unsure.
+
+## Domain (Hostinger)
+The domain `veenumehandiproducts.com` is bought on Hostinger and points to this site (GitHub Pages), so the admin is at `https://veenumehandiproducts.com/admin.html`. Hostinger DNS needs: four `A` records for `@` (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) and a `CNAME` for `www` to `etihazdigital.github.io`. GitHub repo Settings > Pages must show the custom domain with "Enforce HTTPS" ticked. Renew the domain yearly on Hostinger.

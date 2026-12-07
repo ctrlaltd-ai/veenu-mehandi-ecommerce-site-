@@ -17,5 +17,9 @@
       window.PRODUCTS = d.products.filter(function (p) { return !p.hidden && p.variants && p.variants.length; });
     }
     window.TEXTS = d.texts || {};
+    var t = d.theme || {}; window.THEME = t; var r = document.documentElement.style;
+    if (/^#[0-9a-f]{6}$/i.test(t.rose || "")) { r.setProperty("--rose", t.rose); r.setProperty("--rose-d", t.rose); }
+    if (/^#[0-9a-f]{6}$/i.test(t.olive || "")) { r.setProperty("--olive", t.olive); r.setProperty("--olive-d", t.olive); }
+    if (/^#[0-9a-f]{6}$/i.test(t.cream || "")) { r.setProperty("--brand-cream", t.cream); }
   } catch (e) { /* keep built-in data */ }
 })();

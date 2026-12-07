@@ -133,7 +133,7 @@
   }
   function renderHeader() {
     var el = $("#site-header"); if (!el) return;
-    var logo = '<img class="brand-logo" src="assets/img/logo.png" alt="" onerror="this.remove()">';
+    var logo = '<img class="brand-logo" src="' + esc((window.THEME||{}).logo || "assets/img/logo.png") + '" alt="" onerror="this.remove()">';
     el.innerHTML =
       '<header class="header"><div class="wrap header-in">' +
       '<button class="icon-btn burger" aria-label="Open menu" aria-expanded="false">' + ICON.menu + "</button>" +
@@ -173,7 +173,7 @@
     var insta = S.instagram ? '<li><a href="' + esc(S.instagram) + '" target="_blank" rel="noopener">Instagram</a></li>' : "";
     el.innerHTML =
       '<footer class="footer"><div class="wrap footer-grid">' +
-      '<div><img class="footer-logo" src="assets/img/logo-light.png" alt="Veenu Mehandi"><p>' + esc(S.tagline) + ". Based in " + esc(S.city) + ".</p></div>" +
+      '<div><img class="footer-logo" src="' + esc((window.THEME||{}).logoLight || "assets/img/logo-light.png") + '" alt="Veenu Mehandi"><p>' + esc(S.tagline) + ". Based in " + esc(S.city) + ".</p></div>" +
       "<div><h4>Shop</h4><ul>" + cats + "</ul></div>" +
       '<div><h4>Help</h4><ul><li><a href="shipping-returns.html">Shipping &amp; Returns</a></li><li><a href="privacy-terms.html">Privacy &amp; Terms</a></li><li><a href="about.html">About &amp; Contact</a></li><li><a href="cart.html">Your cart</a></li></ul></div>' +
       '<div><h4>Contact</h4><ul><li class="muted-li">For any emergency:</li><li><a href="' + waLink("Hello! I need urgent help with my order.") + '" target="_blank" rel="noopener">WhatsApp ' + esc(S.phoneDisplay) + "</a></li>" +
@@ -233,6 +233,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     renderHeader(); renderFooter();
     var T = window.TEXTS || {};
+    var lg = (window.THEME || {}).logoLight; if (lg) $$("img[data-logo-light]").forEach(function (i) { i.src = lg; });
     $$("[data-text]").forEach(function (el) { var k = el.getAttribute("data-text"); if (T[k] != null && T[k] !== "") el.innerHTML = safeHtml(T[k]); });
     $$("[data-mandala]").forEach(function (el) { el.innerHTML = mandalaSVG(); });
     $$("[data-wa]").forEach(function (a) { a.href = waLink(a.getAttribute("data-wa")); a.target = "_blank"; a.rel = "noopener"; });

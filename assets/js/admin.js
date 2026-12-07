@@ -72,7 +72,7 @@
   }
 
   /* ---------- shell ---------- */
-  var TABS = [["products", "Products"], ["categories", "Categories"], ["store", "Shipping & store"], ["text", "Site text"], ["orders", "Orders"], ["help", "Help"]];
+  var TABS = [["products", "Products"], ["categories", "Categories"], ["store", "Shipping & store"], ["design", "Design"], ["text", "Site text"], ["orders", "Orders"], ["help", "Help"]];
   function render() {
     $app.innerHTML = '<div class="top" id="top"></div><div class="tabs" id="tabs"></div><main id="main"></main>';
     renderTop(); renderTabs(); renderMain();
@@ -98,7 +98,7 @@
   });
   function renderMain() {
     var m = $("#main"); if (!m) return;
-    ({ products: viewProducts, categories: viewCategories, store: viewStore, text: viewText, orders: viewOrders, help: viewHelp })[st.tab](m);
+    ({ products: viewProducts, categories: viewCategories, store: viewStore, design: viewDesign, text: viewText, orders: viewOrders, help: viewHelp })[st.tab](m);
   }
   window.addEventListener("beforeunload", function (e) { if (st.dirty) { e.preventDefault(); e.returnValue = ""; } });
 
@@ -253,14 +253,14 @@
   });
 
   /* image upload: resize in the browser, then send to the server which saves it in the website files */
-  function resizeImage(file) {
+  function resizeImage(file, png) {
     return new Promise(function (resolve, reject) {
       var img = new Image(), url = URL.createObjectURL(file);
       img.onload = function () {
         var max = 1400, s = Math.min(1, max / Math.max(img.width, img.height));
         var c = document.createElement("canvas"); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
-        var ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0, c.width, c.height);
-        URL.revokeObjectURL(url); resolve(c.toDataURL("image/jpeg", 0.85));
+        var ctx = c.getContext("2d"); if (!png) { ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height); } ctx.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url); resolve(png ? c.toDataURL("image/png") : c.toDataURL("image/jpeg", 0.85));
       };
       img.onerror = function () { reject(new Error("Could not read " + file.name)); };
       img.src = url;
@@ -379,8 +379,32 @@
     } else if (t.id === "cw" || t.id === "cv") calc();
   });
 
+  /* ================= DESIGN ================= */
+  function viewDesign(m) {
+    var t = st.cat.theme = st.cat.theme || {};
+    function col(k, label, def) { return '<label class="f">' + label + '<input type="color" data-th="' + k + '" value="' + esc(t[k] || def) + '" style="height:44px;padding:3px"></label>'; }
+    function logo(k, label, def, dark) { return '<div><b>' + label + '</b><div style="background:' + (dark ? "#1e1e1e" : "#fff") + ';padding:12px;border:1px solid var(--line);border-radius:10px;margin:6px 0"><img id="lg-' + k + '" src="' + esc(t[k] || def) + '" style="max-height:70px;max-width:100%"></div>' +
+      '<label class="btn sec sm" style="cursor:pointer">Change image<input type="file" accept="image/png,image/jpeg,image/webp" data-logo="' + k + '" hidden></label> <button class="btn sec sm" data-lreset="' + k + '">Use original</button></div>'; }
+    m.innerHTML = '<div class="card"><h2>Brand colours</h2><div class="grid3">' + col("rose", "Main colour (buttons, accents)", "#c87587") + col("olive", "Second colour (header, footer)", "#6f6f2f") + col("cream", "Soft background", "#fbf9df") + '</div>' +
+      '<button class="btn sec sm" id="thres">Reset colours</button></div>' +
+      '<div class="card"><h2>Logo</h2><p class="muted">Use a PNG with a transparent background for best results.</p><div class="grid2">' + logo("logo", "Main logo (top of the site)", "assets/img/logo.png") + logo("logoLight", "Light logo (home banner and footer, shown on dark colour)", "assets/img/logo-light.png", true) + "</div></div>";
+  }
+  document.addEventListener("input", function (e) { var k = e.target.dataset && e.target.dataset.th; if (!k || st.tab !== "design") return; st.cat.theme[k] = e.target.value; markDirty(); });
+  document.addEventListener("click", function (e) {
+    if (st.tab !== "design") return; var b = e.target.closest("button"); if (!b) return;
+    if (b.id === "thres") { ["rose", "olive", "cream"].forEach(function (k) { delete st.cat.theme[k]; }); markDirty(); viewDesign($("#main")); }
+    var r = b.getAttribute("data-lreset"); if (r) { delete st.cat.theme[r]; markDirty(); viewDesign($("#main")); }
+  });
+  document.addEventListener("change", function (e) {
+    var k = e.target.dataset && e.target.dataset.logo; if (!k || !e.target.files[0]) return;
+    if (!st.github) return toast("GitHub is not connected yet.", "bad");
+    resizeImage(e.target.files[0], true).then(function (data) { return api("upload", { name: "site-" + k.toLowerCase() + "-" + rid(), data: data }); })
+      .then(function (j) { if (!j.ok) throw new Error(j.error); st.cat.theme[k] = j.path; markDirty(); viewDesign($("#main")); toast("Logo updated. Press Save & publish.", "ok"); })
+      .catch(function (er) { toast(er.message, "bad"); });
+  });
+
   /* ================= SITE TEXT ================= */
-  var PAGES = [["index.html", "Home page"], ["about.html", "About & Contact page"], ["shipping-returns.html", "Shipping & Returns page"], ["privacy-terms.html", "Privacy & Terms page"]];
+  var PAGES = [["index.html", "Home page"], ["about.html", "About & Contact page"], ["shipping-returns.html", "Shipping & Returns page"], ["privacy-terms.html", "Privacy & Terms page"], ["shop.html", "Shop page"], ["cart.html", "Cart page"], ["checkout.html", "Checkout page"]];
   function viewText(m) {
     m.innerHTML = '<div class="card"><h2>Website text</h2><p class="muted">Change the wording on your pages. Leave a box untouched to keep the original. You can use &lt;em&gt;word&lt;/em&gt; for italic and &lt;b&gt;word&lt;/b&gt; for bold. Click &ldquo;Reset&rdquo; to go back to the original text.</p><div id="tx">Loading pages...</div></div>';
     if (st.texts) return drawText();
