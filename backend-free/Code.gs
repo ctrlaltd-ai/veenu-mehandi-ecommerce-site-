@@ -253,3 +253,6 @@ function adminOrderUpdate_(d) {
   processRow_(sh, row);
   return { ok: true };
 }
+
+/* Run once from the editor to grant the "connect to an external service" permission (needed to publish to GitHub). */
+function authorize() { UrlFetchApp.fetch("https://api.github.com/zen"); }
