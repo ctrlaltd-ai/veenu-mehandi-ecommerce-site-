@@ -15,7 +15,7 @@ Open the order Apps Script project > Project Settings (gear) > Script properties
 |---|---|
 | `ADMIN_PASSWORD` | a long password for the client |
 | `GH_TOKEN` | the token from step 1 |
-| `GH_REPO` | `etihazDigital/veenu-mehandi-ecommerce-site-` |
+| `GH_REPO` | `ctrlaltd-ai/veenu-mehandi-ecommerce-site-` |
 | `GH_BRANCH` | `main` (optional) |
 
 ## 3. Update the code and redeploy
@@ -32,4 +32,4 @@ Open `/admin.html`, enter the password. Done.
 - Hide a product instead of deleting it if unsure.
 
 ## Domain (Hostinger)
-The domain `veenumehandiproducts.com` is bought on Hostinger and points to this site (GitHub Pages), so the admin is at `https://veenumehandiproducts.com/admin.html`. Hostinger DNS needs: four `A` records for `@` (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) and a `CNAME` for `www` to `etihazdigital.github.io`. GitHub repo Settings > Pages must show the custom domain with "Enforce HTTPS" ticked. Renew the domain yearly on Hostinger.
+The domain `veenumehandiproducts.com` is bought on Hostinger and points to this site (GitHub Pages), so the admin is at `https://veenumehandiproducts.com/admin.html`. Hostinger DNS needs: four `A` records for `@` (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) and a `CNAME` for `www` to `ctrlaltd-ai.github.io`. GitHub repo Settings > Pages must show the custom domain with "Enforce HTTPS" ticked. Renew the domain yearly on Hostinger.

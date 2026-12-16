@@ -181,7 +181,7 @@
         '<li><a href="mailto:' + esc(S.email) + '">' + esc(S.email) + "</a></li>" + insta + "</ul></div>" +
       "</div>" +
       '<div class="wrap footer-bottom"><span>© ' + new Date().getFullYear() + " " + esc(S.name) + ". All rights reserved.</span>" +
-      '<span>Website by <a href="https://github.com/etihazDigital" target="_blank" rel="noopener">Web Foundry</a></span></div></footer>' +
+      '<span>Website by <a href="https://github.com/ctrlaltd-ai" target="_blank" rel="noopener">Web Foundry</a></span></div></footer>' +
       '<div class="toast" id="toast" role="status" aria-live="polite"></div>';
   }
 

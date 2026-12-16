@@ -106,7 +106,7 @@ function processRow_(sh, row) {
    Script properties needed (Project Settings -> Script properties):
      ADMIN_PASSWORD  the password for the admin panel
      GH_TOKEN        GitHub fine-grained token (Contents: read & write, this repo only)
-     GH_REPO         e.g. etihazDigital/veenu-mehandi-ecommerce-site-
+     GH_REPO         e.g. ctrlaltd-ai/veenu-mehandi-ecommerce-site-
      GH_BRANCH       main   (optional, defaults to main)
    ===================================================================== */
 function prop_(k) { return PropertiesService.getScriptProperties().getProperty(k) || ""; }
