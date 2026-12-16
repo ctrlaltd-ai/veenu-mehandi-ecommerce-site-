@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-16T19:19:20.083Z",
+ "updated": "2026-12-16T19:21:14.380Z",
  "store": {
   "name": "Veenu Mehandi",
   "tagline": "Henna & mehandi supplies",
@@ -729,7 +729,9 @@
    ],
    "images": [
     "assets/img/products/tape-dispenser-1.jpg"
-   ]
+   ],
+   "soldOut": true,
+   "featured": true
   },
   {
    "id": "tattoo-carbon-paper",
