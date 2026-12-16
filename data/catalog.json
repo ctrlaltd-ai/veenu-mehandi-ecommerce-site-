@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-03T09:39:18.603Z",
+ "updated": "2026-12-16T19:19:20.083Z",
  "store": {
   "name": "Veenu Mehandi",
   "tagline": "Henna & mehandi supplies",
@@ -96,7 +96,8 @@
    ],
    "images": [
     "assets/img/products/beginner-kit-1.jpg"
-   ]
+   ],
+   "soldOut": true
   },
   {
    "id": "student-kit",
@@ -851,5 +852,6 @@
    ]
   }
  ],
- "texts": {}
+ "texts": {},
+ "theme": {}
 }
